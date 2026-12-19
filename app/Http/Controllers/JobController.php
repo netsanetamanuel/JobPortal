@@ -10,9 +10,14 @@ use App\Models\Job;
 class JobController extends Controller
 {
     // method shoing postjob view
+
+    public function managejobs(){
+         $jobs = Job::get();
+         return view('employer.jobs',compact('jobs'));
+    }
     public function postjob(){
-            return view('employer.create_job', [
-        ]);
+       
+            return view('employer.create_job');
     }
 
     public function getjobs(){
@@ -26,6 +31,7 @@ class JobController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
+        'role_id'=>'required|numeric',
         'role_name' => 'required|string|max:255',
         'role_description' => 'required|string',
         'role_location' => 'required|string|max:255',
@@ -43,6 +49,6 @@ class JobController extends Controller
         ->with('success', 'Job posted successfully!');
 }
 
-// update and delete methods down here 
+
 
 }

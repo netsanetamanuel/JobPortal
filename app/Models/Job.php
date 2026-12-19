@@ -11,7 +11,7 @@ class Job extends Model{
     
     protected $fillable = [
         // data models
-
+        'role_id',
         'role_name',
         'role_description',
         'role_location',
