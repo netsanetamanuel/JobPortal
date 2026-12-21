@@ -10,6 +10,11 @@ use App\Models\Job;
 class JobController extends Controller
 {
     // method shoing postjob view
+    public function job($role_id){
+            $job = Job::findOrFail($role_id);
+
+    return view('employer.application', compact('job'));
+    }
 
     public function managejobs(){
          $jobs = Job::get();
@@ -22,7 +27,8 @@ class JobController extends Controller
 
     public function getjobs(){
         $jobs = Job::orderBy('created_at','DESC')
-            ->paginate(6);
+            ->paginate(10);
+        
 
             return view('home',compact('jobs'));
 
@@ -31,7 +37,7 @@ class JobController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-        'role_id'=>'required|numeric',
+        // 'role_id'=>'required|numeric',
         'role_name' => 'required|string|max:255',
         'role_description' => 'required|string',
         'role_location' => 'required|string|max:255',
@@ -41,13 +47,14 @@ class JobController extends Controller
        'role_settings' => 'required|in:remote,onsite,hybrid',
         'role_level' => 'required|in:JUNIOR,INTERMEDIATE,SENIOR',
         
-    ]);
+             ]);
 
     Job::create($validated);
 
     return redirect('/postjob')
         ->with('success', 'Job posted successfully!');
 }
+
 
 
 

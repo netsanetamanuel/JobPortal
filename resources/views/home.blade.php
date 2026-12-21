@@ -393,7 +393,7 @@ footer {
                             <i class="fa-solid fa-calendar"></i>
                             <span class="job_created"> {{$job->created_at}} ago</span>
                             <div>
-                                <button>apply</button>
+                           <a href="{{ route('application', ['role_id' => $job->id]) }}"><button>apply</button></a> 
                                 
                             </div>
                             

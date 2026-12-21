@@ -2,6 +2,8 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\JobController;
+use App\Http\Controllers\ApplicationController;
+use App\Models\Application;
 
 Route::get('/postjob', [JobController::class, 'postjob'])
     ->name('create_job');
@@ -9,9 +11,16 @@ Route::get('/postjob', [JobController::class, 'postjob'])
 Route::get('/managejobs',[JobController::class,'managejobs'])
         ->name('jobs');
 
-
 Route::post('/postjob', [JobController::class, 'store'])
     ->name('jobs.store');
 
 Route::get('/getjobs',[JobController::class,'getjobs'])
         ->name('home');
+
+
+Route::get('/applyjobs/{role_id}',[ApplicationController::class,'postapplication'])
+        ->name('application');
+
+Route::post('/applyjobs',[ApplicationController::class,'store'])
+->name('application.store');
+
