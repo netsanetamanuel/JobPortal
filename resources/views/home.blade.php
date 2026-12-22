@@ -364,8 +364,8 @@ footer {
     <header>
         <h1>Find Your Dream Job</h1>
         <nav>
-          <button>Post Job</button>
-           <button>My Jobs</button>
+          <a href="{{route('create_job')}}"><button> Post Job</button></a>
+          
         </nav>
     </header>
 

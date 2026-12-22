@@ -8,6 +8,13 @@ use Illuminate\Http\Request;
 class ApplicationController extends Controller{
 
 
+    public function show_apps(){
+        $applications =Application::with('job')
+        ->orderBy('user_name','DESC')
+        ->paginate(20);
+
+        return view('employer.applicants',compact('applications'));
+    }
     public function postapplication($role_id){
         $job = Job::findOr($role_id);
 

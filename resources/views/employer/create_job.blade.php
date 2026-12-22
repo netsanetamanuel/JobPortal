@@ -253,7 +253,8 @@ textarea::placeholder {
     <div class="portal_button">
        <a href="{{route('jobs')}}" id="togglebtn">Manage Jobs</a> 
        
-        <button>Manage Application</button>
+       <a href="{{route('applicants')}} ">Manage Application</a> 
+    
     </div>
 </form>
 
