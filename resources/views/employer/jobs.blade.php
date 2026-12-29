@@ -1,27 +1,40 @@
-  <style>
-    ```css
-/* =========================
-   ADMIN PAGE
-========================= */
 
-.admin_page {
-    max-width: 1150px;
-    margin: 55px auto;
-    padding: 0 25px;
-    color: #252a34;
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
-/* HEADER */
+body {
+    font-family: 'Inter', 'Segoe UI', sans-serif;
+    background: #f5f7fb;
+    color: #172033;
+    line-height: 1.6;
+}
+
+
+
+.admin_page {
+    max-width: 1200px;
+    margin: 50px auto;
+    padding: 0 25px;
+    color: #172033;
+}
+
+
 
 .admin_header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 20px;
     margin-bottom: 35px;
 }
 
 .admin_label {
-    color: #9299a5;
+    color: #2563eb;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -29,33 +42,76 @@
 
 .admin_header h2 {
     font-size: 30px;
+    font-weight: 800;
     letter-spacing: -1px;
     margin: 5px 0;
+    color: #172033;
 }
 
 .admin_header p {
-    color: #89919d;
-    font-size: 14px;
+    color: #8993a4;
+    font-size: 13px;
 }
 
-/* ADD JOB */
+.dashboard_navigation {
+    margin-bottom: 25px;
+}
+
+.dashboard_navigation a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #2563eb;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.dashboard_navigation a:hover {
+    color: #1d4ed8;
+}
 
 .add_job_btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 9px;
-    background: #252a34;
+    background: #2563eb;
     color: white;
     padding: 12px 18px;
     border-radius: 7px;
     text-decoration: none;
     font-size: 13px;
     font-weight: 600;
-    transition: 0.2s;
+    transition: 0.2s ease;
+    white-space: nowrap;
 }
 
 .add_job_btn:hover {
-    background: #424b59;
+    background: #1d4ed8;
+    box-shadow: 0 5px 15px rgba(37,99,235,0.15);
+}
+
+/* =========================
+   SUCCESS / ERROR MESSAGES
+========================= */
+
+.flash_message {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    font-size: 13px;
+}
+
+.flash_message ul {
+    padding-left: 20px;
+}
+
+.flash_message li {
+    margin-bottom: 4px;
 }
 
 /* =========================
@@ -71,20 +127,26 @@
 
 .stat_card {
     background: white;
-    border: 1px solid #e6e9ed;
-    border-radius: 9px;
+    border: 1px solid #e5eaf2;
+    border-radius: 10px;
     padding: 22px;
+    transition: 0.2s ease;
+}
+
+.stat_card:hover {
+    border-color: #bfdbfe;
 }
 
 .stat_card span {
-    color: #89919d;
+    color: #8993a4;
     font-size: 12px;
 }
 
 .stat_card h3 {
     margin-top: 8px;
     font-size: 25px;
-    font-weight: 650;
+    font-weight: 700;
+    color: #2563eb;
 }
 
 /* =========================
@@ -100,10 +162,12 @@
 
 .management_heading h3 {
     font-size: 19px;
+    font-weight: 700;
+    color: #172033;
 }
 
 .management_heading span {
-    color: #9299a5;
+    color: #8993a4;
     font-size: 12px;
 }
 
@@ -111,7 +175,7 @@
    JOB GRID
 ========================= */
 
-.job_container {
+.admin_page .job_container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
@@ -121,18 +185,18 @@
    JOB CARD
 ========================= */
 
-.job_list {
-    background: #fff;
-    border: 1px solid #e5e8ec;
+.admin_page .job_list {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
     border-radius: 10px;
     padding: 23px;
     transition: 0.25s ease;
 }
 
-.job_list:hover {
-    border-color: #c7cdd5;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.04);
-    transform: translateY(-2px);
+.admin_page .job_list:hover {
+    border-color: #93b4fa;
+    box-shadow: 0 8px 25px rgba(37,99,235,0.07);
+    transform: translateY(-3px);
 }
 
 /* CARD TOP */
@@ -147,57 +211,64 @@
 .job_reference {
     font-size: 10px;
     font-weight: 700;
-    color: #9ba2ad;
+    color: #2563eb;
     letter-spacing: 1px;
 }
 
 .job_title {
     font-size: 19px;
-    font-weight: 650;
+    font-weight: 700;
     margin: 5px 0;
+    color: #172033;
+    overflow-wrap: anywhere;
 }
 
 .job_company {
-    color: #89919d;
+    color: #8993a4;
     font-size: 13px;
 }
 
 .job_type {
-    background: #f0f2f5;
-    color: #515d6d;
-    padding: 5px 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    padding: 5px 10px;
     border-radius: 5px;
     font-size: 10px;
+    font-weight: 700;
     white-space: nowrap;
 }
 
-/* DESCRIPTION */
+/* =========================
+   DESCRIPTION
+========================= */
 
 .job_description {
-    color: #818a97;
+    color: #8993a4;
     font-size: 13px;
     line-height: 1.7;
     margin: 18px 0;
 }
 
-/* DETAILS */
+/* =========================
+   JOB DETAILS
+========================= */
 
 .job_details {
     display: flex;
     flex-wrap: wrap;
     gap: 12px 16px;
     padding: 15px 0;
-    border-top: 1px solid #f0f1f3;
-    border-bottom: 1px solid #f0f1f3;
+    border-top: 1px solid #edf0f5;
+    border-bottom: 1px solid #edf0f5;
 }
 
 .job_details span {
     font-size: 11px;
-    color: #697382;
+    color: #64748b;
 }
 
 .job_details i {
-    color: #9ba3af;
+    color: #2563eb;
     margin-right: 4px;
 }
 
@@ -214,7 +285,7 @@
 }
 
 .job_created {
-    color: #9ba2ad;
+    color: #94a3b8;
     font-size: 11px;
 }
 
@@ -224,6 +295,8 @@
     gap: 8px;
 }
 
+/* DELETE FORM RESET */
+
 .admin_actions form {
     margin: 0;
     padding: 0;
@@ -232,37 +305,44 @@
     box-shadow: none;
 }
 
-/* EDIT BUTTON */
+/* =========================
+   EDIT / DELETE BUTTONS
+========================= */
 
 .edit_btn,
 .delete_btn {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
     padding: 9px 12px;
     border-radius: 6px;
     font-size: 11px;
     font-weight: 600;
     text-decoration: none;
-    transition: 0.2s;
+    transition: 0.2s ease;
+    font-family: inherit;
 }
 
+/* EDIT */
+
 .edit_btn {
-    background: #f1f3f5;
-    border: 1px solid #e4e7eb;
-    color: #374151;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    color: #2563eb;
 }
 
 .edit_btn:hover {
-    background: #e5e7eb;
+    background: #dbeafe;
+    border-color: #bfdbfe;
 }
 
-/* DELETE BUTTON */
+/* DELETE */
 
 .delete_btn {
     background: #fff5f5;
     border: 1px solid #fee2e2;
-    color: #dc5555;
+    color: #dc2626;
     cursor: pointer;
 }
 
@@ -279,24 +359,25 @@
     text-align: center;
     padding: 65px 20px;
     background: white;
-    border: 1px dashed #dce1e7;
+    border: 1px dashed #bfdbfe;
     border-radius: 10px;
 }
 
 .empty_jobs i {
-    font-size: 30px;
-    color: #a3aab5;
+    font-size: 32px;
+    color: #2563eb;
     margin-bottom: 15px;
 }
 
 .empty_jobs h3 {
     font-size: 17px;
+    color: #172033;
 }
 
 .empty_jobs p {
-    color: #9299a5;
+    color: #8993a4;
     font-size: 13px;
-    margin-top: 5px;
+    margin: 5px 0 20px;
 }
 
 /* =========================
@@ -305,7 +386,7 @@
 
 @media (max-width: 800px) {
 
-    .job_container {
+    .admin_page .job_container {
         grid-template-columns: 1fr;
     }
 
@@ -323,10 +404,15 @@
 
     .admin_page {
         padding: 0 15px;
+        margin: 30px auto;
     }
 
     .admin_header {
         flex-direction: column;
+    }
+
+    .admin_header h2 {
+        font-size: 25px;
     }
 
     .admin_stats {
@@ -347,40 +433,187 @@
         flex-direction: column;
         align-items: flex-start;
     }
+
+    .admin_actions {
+        width: 100%;
+    }
+
+    .admin_actions form {
+        flex: 1;
+    }
+
+    .edit_btn,
+    .delete_btn {
+        width: 100%;
+    }
 }
-```
-  </style>
-  
-  <h2>Manage Jobs</h2>
-  
-  <section >
-        
-            <div class="job_container" ></div> 
-                @if($jobs -> isNotEmpty())
-                    @foreach ($jobs as $job )
-                        <div class="job_list">
-                            <h2 class="job_title">{{$job->role_name}}</h2>
-                            <!-- // remove html tag and limit the descritp to 20 words  -->
-                            <p class="job_description">{{Str::words(strip_tags($job->role_description),$word=20)}}</p>
-                            <h3 class="job_type">{{$job->role_type}}</h3>
-                            <div class="job_details">
-                                 <i class="fa fa-map-marker"></i>
-                                 <span class="job_location">{{$job->role_location}}</span>
-                                 <i class="fa-solid fa-money-check-dollar"></i>
-                                 <span class="job_salary">{{$job->role_salary}}</span>
-                                 <span class="job_level">{{$job->role_level}}</span>
-                                 <span class="job_setting">{{$job->role_settings}}</span>
+</style>
 
-                            </div>
-                            <i class="fa-solid fa-calendar"></i>
-                            <span class="job_created">  {{ $job->created_at->format('Y-m-d') }}</span>
-                            <button class="edit_btn">edit</button>
-                            <button class="delete_btn">delete</button>
-                        </div>
 
-                   
-                    
-                    @endforeach
-                @endif
+
+  
+ <div class="admin_page">
+
+    <!-- HEADER -->
+    <div class="admin_header">
+        <div>
+            <span class="admin_label">EMPLOYER DASHBOARD</span>
+            <h2>Manage Jobs</h2>
+            <p>Manage your published job opportunities.</p>
+        </div>
+
+        <a href="{{ url('/postjob') }}" class="add_job_btn">
+            <i class="fa fa-plus"></i>
+            Add New Job
+        </a>
+    </div>
+    <div class="dashboard_navigation">
+    <a href="{{ route('home') }}">
+        <i class="fa fa-home"></i> Back to Home
+    </a>
+</div>
+
+    <!-- SUCCESS MESSAGE -->
+    @if(session('success'))
+        <div class="flash_message">
+            {{ session('success') }}
+        </div>
+    @endif
+
+    <!-- VALIDATION ERRORS -->
+    @if($errors->any())
+        <div class="flash_message">
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
+
+    <!-- MANAGEMENT HEADING -->
+    <div class="management_heading">
+        <h3>Published Jobs</h3>
+        <span>{{ $jobs->count() }} jobs found</span>
+    </div>
+
+    <!-- JOB CONTAINER -->
+    <div class="job_container">
+
+        @forelse($jobs as $job)
+
+            <div class="job_list">
+
+                <!-- CARD TOP -->
+                <div class="job_card_top">
+
+                    <div>
+                        <span class="job_reference">
+                            JOB #{{ $job->id }}
+                        </span>
+
+                        <h2 class="job_title">
+                            {{ $job->role_name }}
+                        </h2>
+
+                        <p class="job_company">
+                            {{ $job->role_company }}
+                        </p>
+                    </div>
+
+                    <span class="job_type">
+                        {{ $job->role_type }}
+                    </span>
+
+                </div>
+
+                <!-- DESCRIPTION -->
+                <p class="job_description">
+                    {{ \Illuminate\Support\Str::words(strip_tags($job->role_description), 20) }}
+                </p>
+
+                <!-- JOB DETAILS -->
+                <div class="job_details">
+
+                    <span>
+                        <i class="fa fa-map-marker"></i>
+                        {{ $job->role_location }}
+                    </span>
+
+                    <span>
+                        <i class="fa-solid fa-money-check-dollar"></i>
+                        {{ $job->role_salary }}
+                    </span>
+
+                    <span>
+                        <i class="fa fa-signal"></i>
+                        {{ $job->role_level }}
+                    </span>
+
+                    <span>
+                        <i class="fa fa-building"></i>
+                        {{ $job->role_settings }}
+                    </span>
+
+                </div>
+
+                <!-- CARD BOTTOM -->
+                <div class="job_card_bottom">
+
+                    <span class="job_created">
+                        <i class="fa fa-calendar"></i>
+                        {{ $job->created_at->format('Y-m-d') }}
+                    </span>
+
+                    <div class="admin_actions">
+
+                        <!-- EDIT -->
+                        <a
+                            href="{{ route('jobs.edit', $job->id) }}"
+                            class="edit_btn"
+                        >
+                            <i class="fa fa-edit"></i>
+                            Edit
+                        </a>
+
+                        <!-- DELETE -->
+                        <form
+                            action="{{ route('jobs.destroy', $job->id) }}"
+                            method="POST"
+                            onsubmit="return confirm('Are you sure you want to delete this job?')"
+                        >
+                            @csrf
+                            @method('DELETE')
+
+                            <button type="submit" class="delete_btn">
+                                <i class="fa fa-trash"></i>
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
             </div>
-        </section>
+
+        @empty
+
+            <div class="empty_jobs">
+                <i class="fa fa-briefcase"></i>
+
+                <h3>No jobs available</h3>
+
+                <p>You haven't posted any jobs yet.</p>
+
+                <a href="{{ url('/postjob') }}" class="add_job_btn">
+                    Post Your First Job
+                </a>
+            </div>
+
+        @endforelse
+
+    </div>
+
+</div>

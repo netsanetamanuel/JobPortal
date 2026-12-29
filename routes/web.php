@@ -34,3 +34,19 @@ Route::post('/applyjobs',[ApplicationController::class,'store'])
 Route::patch('/applications/{id}/status/{status}',
     [MailControler::class, 'updateStatus']
 )->name('application.status');
+
+Route::get('/getjobs', [JobController::class, 'getjobs'])
+    ->name('home');
+
+
+// Open the edit form
+Route::get('/managejobs/{id}/edit', [JobController::class, 'edit'])
+    ->name('jobs.edit');
+
+// Update job
+Route::patch('/managejobs/{id}', [JobController::class, 'update'])
+    ->name('jobs.update');
+
+// Delete job
+Route::delete('/managejobs/{id}', [JobController::class, 'destroy'])
+    ->name('jobs.destroy');
